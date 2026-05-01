@@ -1,327 +1,171 @@
 import React, { useState } from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-import { Wallet, Plus, ArrowUpRight, ArrowDownRight, TrendingUp, AlertCircle, Trash2 } from 'lucide-react';
+import { Wallet, Plus, ArrowUpRight, ArrowDownRight, TrendingUp, AlertCircle, Trash2, PieChart as PieIcon, DollarSign } from 'lucide-react';
+import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 
-const Budget = () => {
+const EXPENSES = [
+  { id: 1, category: 'Accommodation', amount: 1200, date: '15 Aug 2024', status: 'Paid' },
+  { id: 2, category: 'Flights', amount: 850, date: '10 Aug 2024', status: 'Paid' },
+  { id: 3, category: 'Dining', amount: 450, date: '16 Aug 2024', status: 'Pending' },
+  { id: 4, category: 'Activities', amount: 600, date: '17 Aug 2024', status: 'Pending' },
+];
+
+const COLORS = ['#d4af57', '#2a9d8f', '#3b82f6', '#8b5cf6', '#c9506a'];
+
+const CATEGORY_DATA = [
+  { name: 'Stay', value: 1200 },
+  { name: 'Travel', value: 850 },
+  { name: 'Food', value: 450 },
+  { name: 'Activities', value: 600 },
+];
+
+export default function Budget() {
   const [totalBudget, setTotalBudget] = useState(5000);
-  const [expenses, setExpenses] = useState([
-    { id: 1, category: 'Flights', amount: 1200, color: '#0ea5e9' },
-    { id: 2, category: 'Accommodation', amount: 1800, color: '#10b981' },
-    { id: 3, category: 'Food & Dining', amount: 600, color: '#f59e0b' },
-    { id: 4, category: 'Activities', amount: 800, color: '#8b5cf6' },
-    { id: 5, category: 'Shopping', amount: 300, color: '#ec4899' },
-  ]);
-
-  const totalSpent = expenses.reduce((acc, curr) => acc + curr.amount, 0);
-  const remaining = totalBudget - totalSpent;
-  const percentSpent = (totalSpent / totalBudget) * 100;
-
-  const data = expenses.map(e => ({ name: e.category, value: e.amount, color: e.color }));
+  const spent = EXPENSES.reduce((acc, curr) => acc + curr.amount, 0);
+  const remaining = totalBudget - spent;
 
   return (
-    <div className="budget-page pt-32">
-      <div className="container">
-        <div className="page-header">
-          <h1>Budget Planner</h1>
-          <div className="budget-summary-header glass">
-            <div className="stat">
-              <span className="label">Total Budget</span>
-              <span className="value">${totalBudget.toLocaleString()}</span>
+    <div className="page-root" style={{ background: 'var(--bg)' }}>
+      <div className="wrap" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
+        
+        {/* Header */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem', flexWrap: 'wrap', gap: '1.5rem' }}>
+          <div>
+            <div className="section-label">Financial Overview</div>
+            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em' }}>
+              Travel Budget
+            </h1>
+            <p style={{ color: 'var(--text-2)', fontSize: '0.9375rem' }}>Manage and track your luxury escape expenses in real-time.</p>
+          </div>
+          <button className="btn-primary"><Plus size={16} /> Add Expense</button>
+        </div>
+
+        {/* Top Cards */}
+        <div className="grid-3" style={{ marginBottom: '2.5rem' }}>
+          <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: 0.05 }}><Wallet size={120} /></div>
+            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Total Budget</div>
+            <div style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--gold)', fontFamily: 'var(--font-serif)', lineHeight: 1 }}>${totalBudget.toLocaleString()}</div>
+            <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--teal-light)', fontSize: '0.8125rem', fontWeight: 600 }}>
+              <TrendingUp size={14} /> Plan updated today
             </div>
-            <div className="stat">
-              <span className="label">Total Spent</span>
-              <span className="value text-primary">${totalSpent.toLocaleString()}</span>
+          </div>
+
+          <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: 0.05 }}><ArrowUpRight size={120} /></div>
+            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Total Spent</div>
+            <div style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)', lineHeight: 1 }}>${spent.toLocaleString()}</div>
+            <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--rose)', fontSize: '0.8125rem', fontWeight: 600 }}>
+              <ArrowUpRight size={14} /> 62% of total budget
             </div>
-            <div className="stat">
-              <span className="label">Remaining</span>
-              <span className={`value ${remaining < 500 ? 'text-accent' : 'text-secondary'}`}>${remaining.toLocaleString()}</span>
+          </div>
+
+          <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: 0.05 }}><DollarSign size={120} /></div>
+            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Remaining</div>
+            <div style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--teal-light)', fontFamily: 'var(--font-serif)', lineHeight: 1 }}>${remaining.toLocaleString()}</div>
+            <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold)', fontSize: '0.8125rem', fontWeight: 600 }}>
+              <AlertCircle size={14} /> Stay within limits
             </div>
           </div>
         </div>
 
-        <div className="budget-grid">
-          {/* Main Visuals */}
-          <div className="visual-section">
-            <div className="card chart-card">
-              <h3>Expense Breakdown</h3>
-              <div className="chart-container">
-                <ResponsiveContainer width="100%" height={300}>
-                  <PieChart>
-                    <Pie
-                      data={data}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={80}
-                      outerRadius={100}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      {data.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip 
-                      contentStyle={{ background: '#fff', borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                      formatter={(value) => `$${value}`}
-                    />
-                    <Legend verticalAlign="bottom" height={36}/>
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-              
-              <div className="budget-limit">
-                <div className="limit-info">
-                  <span>Budget Usage</span>
-                  <span>{percentSpent.toFixed(1)}%</span>
-                </div>
-                <div className="progress-bar">
-                  <div 
-                    className="progress-fill" 
-                    style={{ 
-                      width: `${percentSpent}%`,
-                      backgroundColor: percentSpent > 90 ? '#ef4444' : percentSpent > 70 ? '#f59e0b' : '#10b981'
-                    }}
-                  ></div>
-                </div>
-                {percentSpent > 90 && (
-                  <div className="limit-alert">
-                    <AlertCircle size={16} />
-                    <span>You're approaching your budget limit!</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="card bar-chart-card">
-              <h3>Budget vs Actual</h3>
-              <div className="chart-container">
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={data}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="name" />
-                    <YAxis />
-                    <Tooltip />
-                    <Bar dataKey="value" fill="var(--primary)" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+        {/* Charts Section */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', marginBottom: '2.5rem' }} className="budget-charts">
+          <div className="card">
+            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '2rem' }}>Spending by Category</h3>
+            <div style={{ height: 300 }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={CATEGORY_DATA}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+                  <XAxis dataKey="name" stroke="var(--text-3)" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--text-3)" fontSize={12} tickLine={false} axisLine={false} />
+                  <Tooltip 
+                    contentStyle={{ background: 'var(--card-2)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text)' }}
+                    itemStyle={{ color: 'var(--gold)' }}
+                  />
+                  <Bar dataKey="value" fill="var(--gold)" radius={[6, 6, 0, 0]} barSize={40} />
+                </BarChart>
+              </ResponsiveContainer>
             </div>
           </div>
 
-          {/* Expense Management */}
-          <div className="management-section">
-            <div className="card add-expense-card">
-              <h3>Add New Expense</h3>
-              <form className="expense-form">
-                <div className="form-group">
-                  <label>Category</label>
-                  <select>
-                    <option>Transportation</option>
-                    <option>Accommodation</option>
-                    <option>Food</option>
-                    <option>Activities</option>
-                    <option>Miscellaneous</option>
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label>Amount ($)</label>
-                  <input type="number" placeholder="0.00" />
-                </div>
-                <button type="button" className="btn btn-primary w-full">
-                  <Plus size={20} />
-                  <span>Add Expense</span>
-                </button>
-              </form>
+          <div className="card">
+            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '2rem' }}>Allocation</h3>
+            <div style={{ height: 300, position: 'relative' }}>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={CATEGORY_DATA}
+                    innerRadius={60}
+                    outerRadius={90}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {CATEGORY_DATA.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase' }}>Spent</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>62%</div>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <div className="card expense-list-card">
-              <div className="card-header">
-                <h3>Recent Expenses</h3>
-                <button className="btn-ghost">View All</button>
-              </div>
-              <div className="expense-list">
-                {expenses.map((expense) => (
-                  <div key={expense.id} className="expense-item">
-                    <div className="category-icon" style={{ backgroundColor: `${expense.color}20`, color: expense.color }}>
-                      <TrendingUp size={20} />
-                    </div>
-                    <div className="expense-details">
-                      <h4>{expense.category}</h4>
-                      <span>Today, 10:45 AM</span>
-                    </div>
-                    <div className="expense-amount">
-                      <strong>-${expense.amount}</strong>
-                      <button className="btn-delete"><Trash2 size={16} /></button>
-                    </div>
-                  </div>
+        {/* Expenses Table */}
+        <div className="card">
+          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '1.5rem' }}>Recent Transactions</h3>
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Description</th>
+                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Date</th>
+                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Status</th>
+                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', textAlign: 'right' }}>Amount</th>
+                  <th style={{ padding: '1rem', width: 50 }}></th>
+                </tr>
+              </thead>
+              <tbody>
+                {EXPENSES.map(exp => (
+                  <tr key={exp.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)', transition: 'var(--transition)' }} 
+                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
+                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                    <td style={{ padding: '1.25rem 1rem' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--text)', fontSize: '0.9375rem' }}>{exp.category}</div>
+                    </td>
+                    <td style={{ padding: '1.25rem 1rem', color: 'var(--text-2)', fontSize: '0.875rem' }}>{exp.date}</td>
+                    <td style={{ padding: '1.25rem 1rem' }}>
+                      <span style={{ 
+                        padding: '3px 10px', borderRadius: 99, fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
+                        background: exp.status === 'Paid' ? 'rgba(42,157,143,0.1)' : 'rgba(212,175,83,0.1)',
+                        color: exp.status === 'Paid' ? 'var(--teal-light)' : 'var(--gold)'
+                      }}>
+                        {exp.status}
+                      </span>
+                    </td>
+                    <td style={{ padding: '1.25rem 1rem', textAlign: 'right', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)', fontSize: '1rem' }}>
+                      ${exp.amount.toLocaleString()}
+                    </td>
+                    <td style={{ padding: '1.25rem 1rem', textAlign: 'center' }}>
+                      <button style={{ color: 'var(--text-3)', cursor: 'pointer' }}><Trash2 size={16} /></button>
+                    </td>
+                  </tr>
                 ))}
-              </div>
-            </div>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
-
       <style>{`
-        .budget-page {
-          background: var(--background);
-          padding-bottom: 5rem;
-        }
-        .budget-summary-header {
-          display: flex;
-          gap: 3rem;
-          padding: 1.5rem 2.5rem;
-          border-radius: var(--radius-2xl);
-          margin-top: 2rem;
-        }
-        .stat {
-          display: flex;
-          flex-direction: column;
-        }
-        .stat .label {
-          font-size: 0.8125rem;
-          font-weight: 700;
-          text-transform: uppercase;
-          color: var(--muted);
-          letter-spacing: 0.05em;
-        }
-        .stat .value {
-          font-size: 1.75rem;
-          font-weight: 800;
-        }
-        .text-primary { color: var(--primary); }
-        .text-secondary { color: var(--secondary); }
-        .text-accent { color: var(--accent); }
-
-        .budget-grid {
-          display: grid;
-          grid-template-columns: 1fr 400px;
-          gap: 2rem;
-          margin-top: 3rem;
-        }
-        .card {
-          background: var(--card);
-          border-radius: var(--radius-2xl);
-          padding: 2rem;
-          border: 1px solid var(--card-border);
-          box-shadow: var(--shadow-sm);
-          margin-bottom: 2rem;
-        }
-        .card h3 {
-          font-size: 1.25rem;
-          font-weight: 800;
-          margin-bottom: 1.5rem;
-        }
-        .chart-container {
-          margin-bottom: 2rem;
-        }
-        .budget-limit {
-          margin-top: 2rem;
-        }
-        .limit-info {
-          display: flex;
-          justify-content: space-between;
-          font-weight: 700;
-          margin-bottom: 0.75rem;
-        }
-        .progress-bar {
-          height: 0.75rem;
-          background: var(--background);
-          border-radius: var(--radius-full);
-          overflow: hidden;
-        }
-        .progress-fill {
-          height: 100%;
-          transition: width 0.5s ease;
-        }
-        .limit-alert {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          color: #ef4444;
-          font-size: 0.875rem;
-          margin-top: 1rem;
-          font-weight: 600;
-        }
-        .form-group {
-          margin-bottom: 1.5rem;
-        }
-        .form-group label {
-          display: block;
-          font-size: 0.875rem;
-          font-weight: 700;
-          margin-bottom: 0.5rem;
-        }
-        .form-group select, .form-group input {
-          width: 100%;
-          padding: 0.875rem;
-          border-radius: var(--radius-lg);
-          border: 1px solid var(--card-border);
-          background: var(--background);
-          color: var(--foreground);
-          outline: none;
-        }
-        .form-group select:focus, .form-group input:focus {
-          border-color: var(--primary);
-        }
-        .card-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          margin-bottom: 1.5rem;
-        }
-        .expense-list {
-          display: flex;
-          flex-direction: column;
-          gap: 1.25rem;
-        }
-        .expense-item {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-        }
-        .category-icon {
-          width: 3rem;
-          height: 3rem;
-          border-radius: var(--radius-xl);
-          display: flex-center;
-        }
-        .expense-details {
-          flex: 1;
-        }
-        .expense-details h4 {
-          font-weight: 700;
-          margin-bottom: 0.125rem;
-        }
-        .expense-details span {
-          font-size: 0.75rem;
-          color: var(--muted);
-        }
-        .expense-amount {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 0.25rem;
-        }
-        .expense-amount strong {
-          font-weight: 800;
-          color: #ef4444;
-        }
-        .btn-delete {
-          color: var(--muted-light);
-          transition: var(--transition-fast);
-        }
-        .btn-delete:hover {
-          color: #ef4444;
-        }
-
-        @media (max-width: 1200px) {
-          .budget-grid {
-            grid-template-columns: 1fr;
-          }
+        @media (max-width: 900px) {
+          .budget-charts { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>
   );
-};
-
-export default Budget;
+}

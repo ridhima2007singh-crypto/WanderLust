@@ -1,345 +1,173 @@
 import React from 'react';
-import { LayoutDashboard, Calendar, Wallet, Map, Bell, ArrowUpRight, TrendingUp, Compass, ChevronRight } from 'lucide-react';
-import { BarChart, Bar, ResponsiveContainer, XAxis, Tooltip } from 'recharts';
+import { LayoutDashboard, Calendar, Wallet, Map, Bell, ArrowUpRight, TrendingUp, Compass, ChevronRight, Star, Clock } from 'lucide-react';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
+import santoriniImg from '../assets/santorini.png';
+import kyotoImg from '../assets/kyoto.png';
 
-const Dashboard = () => {
-  const stats = [
-    { label: 'Upcoming Trips', value: '3', icon: <Calendar size={24} />, color: '#0ea5e9' },
-    { label: 'Total Budget', value: '$12,450', icon: <Wallet size={24} />, color: '#10b981' },
-    { label: 'Destinations', value: '8', icon: <Map size={24} />, color: '#f59e0b' },
-    { label: 'Travel Hours', value: '142h', icon: <Compass size={24} />, color: '#8b5cf6' },
-  ];
+const SPENDING_DATA = [
+  { month: 'Mar', amount: 1200 },
+  { month: 'Apr', amount: 2100 },
+  { month: 'May', amount: 1800 },
+  { month: 'Jun', amount: 2400 },
+  { month: 'Jul', amount: 3200 },
+  { month: 'Aug', amount: 2800 },
+];
 
-  const upcomingTrips = [
-    { id: 1, name: 'Santorini Escape', date: '15 Aug 2024', budget: '$3,200', spent: '$1,200', progress: 35 },
-    { id: 2, name: 'Kyoto Cultural', date: '10 Oct 2024', budget: '$4,500', spent: '$800', progress: 15 },
-  ];
+const UPCOMING_TRIPS = [
+  { id: 1, title: 'Santorini Escape', date: '15 Aug 2024', budget: 3200, spent: 1200, img: santoriniImg },
+  { id: 2, title: 'Kyoto Cultural', date: '10 Oct 2024', budget: 4500, spent: 800, img: kyotoImg },
+];
 
-  const chartData = [
-    { name: 'Jan', value: 400 },
-    { name: 'Feb', value: 300 },
-    { name: 'Mar', value: 600 },
-    { name: 'Apr', value: 800 },
-    { name: 'May', value: 500 },
-    { name: 'Jun', value: 900 },
-  ];
-
+export default function Dashboard() {
   return (
-    <div className="dashboard-page pt-32">
-      <div className="container">
-        <div className="dashboard-header">
-          <div className="welcome">
-            <h1>Welcome back, Piyush! 👋</h1>
-            <p>You have 2 upcoming trips planned for this season.</p>
+    <div className="page-root" style={{ background: 'var(--bg)' }}>
+      <div className="wrap" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
+        
+        {/* Welcome Section */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '3rem', flexWrap: 'wrap', gap: '1.5rem' }}>
+          <div>
+            <div className="section-label">Member Portal</div>
+            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4vw, 3.25rem)', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: '0.5rem' }}>
+              Welcome back, <span className="gold-text">Piyush</span>
+            </h1>
+            <p style={{ color: 'var(--text-2)', fontSize: '1.125rem', fontWeight: 300 }}>You have 2 upcoming grand escapes planned for this season.</p>
           </div>
-          <div className="header-actions">
-            <button className="btn-icon-muted glass"><Bell size={20} /></button>
-            <button className="btn btn-primary">Create New Trip</button>
+          <div style={{ display: 'flex', gap: '1rem' }}>
+            <button style={{ position: 'relative', width: 44, height: 44, borderRadius: 12, background: 'var(--card)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-2)', cursor: 'pointer' }}>
+              <Bell size={20} />
+              <div style={{ position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: '50%', background: 'var(--gold)', border: '2px solid var(--card)' }} />
+            </button>
+            <button className="btn-primary">Create New Trip</button>
           </div>
         </div>
 
         {/* Stats Grid */}
-        <div className="stats-grid">
-          {stats.map((stat, i) => (
-            <div key={i} className="stat-card card">
-              <div className="stat-icon" style={{ backgroundColor: `${stat.color}15`, color: stat.color }}>
+        <div className="grid-4" style={{ marginBottom: '2.5rem' }}>
+          {[
+            { label: 'Upcoming Trips', value: '3', icon: <Calendar size={22} />, color: '#d4af57' },
+            { label: 'Total Budget', value: '$12,450', icon: <Wallet size={22} />, color: '#2a9d8f' },
+            { label: 'Destinations', value: '8', icon: <Map size={22} />, color: '#3b82f6' },
+            { label: 'Travel Hours', value: '142h', icon: <Clock size={22} />, color: '#8b5cf6' },
+          ].map((stat, i) => (
+            <div key={i} className="card" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1.5rem' }}>
+              <div style={{ width: 52, height: 52, borderRadius: 12, background: `${stat.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: stat.color, border: `1px solid ${stat.color}25` }}>
                 {stat.icon}
               </div>
-              <div className="stat-info">
-                <span className="stat-label">{stat.label}</span>
-                <span className="stat-value">{stat.value}</span>
-              </div>
-              <div className="stat-trend positive">
-                <ArrowUpRight size={16} />
-                <span>12%</span>
+              <div>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{stat.label}</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)', marginTop: '2px' }}>{stat.value}</div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="dashboard-layout">
-          {/* Main Content */}
-          <div className="main-col">
-            <div className="card trip-overview-card">
-              <div className="card-header">
-                <h3>Upcoming Trip Overview</h3>
-                <button className="btn-ghost">View All</button>
+        {/* Main Dashboard Layout */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', marginBottom: '2.5rem' }} className="dash-layout">
+          
+          {/* Upcoming Trips List */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div className="card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.375rem', fontWeight: 600 }}>Upcoming Trip Overview</h3>
+                <button style={{ color: 'var(--gold)', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>View All</button>
               </div>
-              <div className="trip-list">
-                {upcomingTrips.map((trip) => (
-                  <div key={trip.id} className="trip-item">
-                    <div className="trip-info">
-                      <h4>{trip.name}</h4>
-                      <div className="trip-meta">
-                        <Calendar size={14} />
-                        <span>{trip.date}</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                {UPCOMING_TRIPS.map(trip => (
+                  <div key={trip.id} style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1rem', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', transition: 'var(--transition)', cursor: 'pointer' }}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-2)'}
+                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}>
+                    <div style={{ width: 64, height: 64, borderRadius: 10, overflow: 'hidden', flexShrink: 0 }}>
+                      <img src={trip.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontSize: '1.0625rem', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>{trip.title}</div>
+                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <Calendar size={12} /> {trip.date}
                       </div>
                     </div>
-                    <div className="trip-budget-info">
-                      <div className="budget-row">
-                        <span>Budget: <strong>{trip.budget}</strong></span>
-                        <span>Spent: <strong className="text-primary">{trip.spent}</strong></span>
-                      </div>
-                      <div className="progress-bar">
-                        <div className="progress-fill" style={{ width: `${trip.progress}%` }}></div>
+                    <div style={{ textAlign: 'right', marginRight: '1rem' }}>
+                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', marginBottom: '4px' }}>Budget Progress</div>
+                      <div style={{ width: 120, height: 6, background: 'rgba(255,255,255,0.05)', borderRadius: 10, overflow: 'hidden' }}>
+                        <div style={{ width: `${(trip.spent/trip.budget)*100}%`, height: '100%', background: 'var(--gold)' }} />
                       </div>
                     </div>
-                    <button className="btn-icon-muted"><ChevronRight size={20} /></button>
+                    <ChevronRight size={18} style={{ color: 'var(--text-3)' }} />
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="card spending-card">
-              <div className="card-header">
-                <h3>Travel Spending Analysis</h3>
-                <div className="header-select">
-                  <span>Last 6 Months</span>
-                </div>
+            {/* Travel Spending Analysis */}
+            <div className="card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.375rem', fontWeight: 600 }}>Spending Analysis</h3>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600 }}>Last 6 Months</div>
               </div>
-              <div className="chart-wrapper">
-                <ResponsiveContainer width="100%" height={240}>
-                  <BarChart data={chartData}>
-                    <Tooltip />
-                    <Bar dataKey="value" fill="var(--primary)" radius={[4, 4, 0, 0]} />
-                  </BarChart>
+              <div style={{ height: 260 }}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={SPENDING_DATA}>
+                    <defs>
+                      <linearGradient id="colorAmt" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#d4af57" stopOpacity={0.3}/>
+                        <stop offset="95%" stopColor="#d4af57" stopOpacity={0}/>
+                      </linearGradient>
+                    </defs>
+                    <XAxis dataKey="month" stroke="var(--text-3)" fontSize={12} tickLine={false} axisLine={false} />
+                    <YAxis hide />
+                    <Tooltip 
+                      contentStyle={{ background: 'var(--card-2)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text)' }}
+                    />
+                    <Area type="monotone" dataKey="amount" stroke="#d4af57" strokeWidth={2} fillOpacity={1} fill="url(#colorAmt)" />
+                  </AreaChart>
                 </ResponsiveContainer>
               </div>
             </div>
           </div>
 
-          {/* Sidebar */}
-          <div className="side-col">
-            <div className="card suggestions-card">
-              <h3>Quick Suggestions</h3>
-              <div className="suggestion-item">
-                <div className="s-icon"><Compass size={20} /></div>
-                <div className="s-text">
-                  <p>Check weather for <strong>Santorini</strong></p>
-                  <span>Expect sunny skies (28°C)</span>
-                </div>
-              </div>
-              <div className="suggestion-item">
-                <div className="s-icon"><Wallet size={20} /></div>
-                <div className="s-text">
-                  <p>Budget alert: <strong>Kyoto Trip</strong></p>
-                  <span>Accommodation prices are rising</span>
-                </div>
+          {/* Right Sidebar */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div className="card">
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '1.5rem' }}>Quick Insights</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                {[
+                  { title: 'Weather Alert: Santorini', desc: 'Expect clear skies & 28°C for your upcoming visit.', icon: <Compass size={18} />, color: '#3b82f6' },
+                  { title: 'Budget Tip', desc: 'Flights to Kyoto are currently trending 12% lower.', icon: <Wallet size={18} />, color: '#d4af57' },
+                  { title: 'New Destination', desc: 'We\'ve added 4 new hidden gems in the Amalfi Coast.', icon: <Map size={18} />, color: '#2a9d8f' },
+                ].map((item, i) => (
+                  <div key={i} style={{ display: 'flex', gap: '1rem' }}>
+                    <div style={{ width: 36, height: 36, borderRadius: 8, background: `${item.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: item.color, flexShrink: 0 }}>
+                      {item.icon}
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{item.title}</div>
+                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', lineHeight: 1.5 }}>{item.desc}</div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="card stats-visual">
-              <div className="visual-header">
-                <TrendingUp size={24} className="text-primary" />
-                <h3>Yearly Progress</h3>
-              </div>
-              <div className="circle-progress-wrapper">
-                <div className="circle-progress">
-                  <div className="inner-content">
-                    <span className="p-val">65%</span>
-                    <span className="p-label">Goal met</span>
-                  </div>
+            <div className="card" style={{ textAlign: 'center' }}>
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '1rem' }}>Annual Progress</h3>
+              <div style={{ position: 'relative', height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 140, height: 140, borderRadius: '50%', border: '8px solid rgba(212,175,83,0.1)', borderTopColor: 'var(--gold)', transform: 'rotate(-45deg)' }} />
+                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>65%</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase' }}>Goal Met</div>
                 </div>
               </div>
-              <p className="visual-footer">You've visited <strong>5 new countries</strong> this year!</p>
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-2)', lineHeight: 1.6 }}>You've explored <span style={{ color: 'var(--gold)', fontWeight: 700 }}>5 new countries</span> this year. Keep going!</p>
+              <button className="btn-ghost" style={{ width: '100%', marginTop: '1.5rem' }}>Full Year Report</button>
             </div>
           </div>
+
         </div>
       </div>
-
       <style>{`
-        .dashboard-page {
-          background: var(--background);
-          padding-bottom: 5rem;
-        }
-        .dashboard-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 3rem;
-        }
-        .welcome h1 {
-          font-size: 2.25rem;
-          font-weight: 800;
-          margin-bottom: 0.5rem;
-        }
-        .welcome p {
-          color: var(--muted);
-          font-size: 1.125rem;
-        }
-        .header-actions {
-          display: flex;
-          gap: 1rem;
-        }
-        .stats-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 1.5rem;
-          margin-bottom: 3rem;
-        }
-        .stat-card {
-          display: flex;
-          align-items: center;
-          gap: 1.25rem;
-          padding: 1.5rem;
-          position: relative;
-        }
-        .stat-icon {
-          width: 3.5rem;
-          height: 3.5rem;
-          border-radius: var(--radius-xl);
-          display: flex-center;
-        }
-        .stat-info {
-          display: flex;
-          flex-direction: column;
-        }
-        .stat-label {
-          font-size: 0.8125rem;
-          font-weight: 700;
-          color: var(--muted);
-          text-transform: uppercase;
-        }
-        .stat-value {
-          font-size: 1.5rem;
-          font-weight: 800;
-        }
-        .stat-trend {
-          position: absolute;
-          top: 1rem;
-          right: 1rem;
-          display: flex;
-          align-items: center;
-          gap: 0.25rem;
-          font-size: 0.75rem;
-          font-weight: 700;
-          padding: 0.25rem 0.5rem;
-          border-radius: var(--radius-full);
-        }
-        .stat-trend.positive { background: #dcfce7; color: #15803d; }
-
-        .dashboard-layout {
-          display: grid;
-          grid-template-columns: 1fr 360px;
-          gap: 2rem;
-        }
-        .card-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 2rem;
-        }
-        .trip-item {
-          display: flex;
-          align-items: center;
-          gap: 2rem;
-          padding: 1.5rem;
-          background: var(--background);
-          border-radius: var(--radius-xl);
-          margin-bottom: 1rem;
-          border: 1px solid var(--card-border);
-        }
-        .trip-info h4 {
-          font-weight: 700;
-          margin-bottom: 0.25rem;
-        }
-        .trip-meta {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-size: 0.8125rem;
-          color: var(--muted);
-        }
-        .trip-budget-info {
-          flex: 1;
-        }
-        .budget-row {
-          display: flex;
-          justify-content: space-between;
-          font-size: 0.875rem;
-          margin-bottom: 0.5rem;
-        }
-        .progress-bar {
-          height: 0.5rem;
-          background: var(--card-border);
-          border-radius: var(--radius-full);
-          overflow: hidden;
-        }
-        .progress-fill {
-          height: 100%;
-          background: var(--primary);
-        }
-        .suggestion-item {
-          display: flex;
-          gap: 1rem;
-          padding: 1.25rem 0;
-          border-bottom: 1px solid var(--card-border);
-        }
-        .suggestion-item:last-child { border-bottom: none; }
-        .s-icon {
-          width: 2.5rem;
-          height: 2.5rem;
-          background: var(--background);
-          border-radius: var(--radius-lg);
-          display: flex-center;
-          color: var(--primary);
-        }
-        .s-text p {
-          font-size: 0.9375rem;
-          margin-bottom: 0.125rem;
-        }
-        .s-text span {
-          font-size: 0.8125rem;
-          color: var(--muted);
-        }
-        .visual-header {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-          margin-bottom: 2rem;
-        }
-        .circle-progress-wrapper {
-          display: flex-center;
-          margin-bottom: 2rem;
-        }
-        .circle-progress {
-          width: 140px;
-          height: 140px;
-          border-radius: 50%;
-          background: conic-gradient(var(--primary) 234deg, var(--background) 0deg);
-          display: flex-center;
-          position: relative;
-        }
-        .circle-progress::after {
-          content: '';
-          position: absolute;
-          width: 110px;
-          height: 110px;
-          background: var(--card);
-          border-radius: 50%;
-        }
-        .inner-content {
-          position: relative;
-          z-index: 1;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-        .p-val { font-size: 1.5rem; font-weight: 800; }
-        .p-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-        .visual-footer {
-          text-align: center;
-          font-size: 0.9375rem;
-          color: var(--muted);
-        }
-
-        @media (max-width: 1200px) {
-          .stats-grid { grid-template-columns: repeat(2, 1fr); }
-          .dashboard-layout { grid-template-columns: 1fr; }
+        @media (max-width: 1024px) {
+          .dash-layout { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>
   );
-};
-
-export default Dashboard;
+}

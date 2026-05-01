@@ -1,15 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import DestinationCard from '../components/DestinationCard';
+import { fetchPlaces } from '../utils/api';
 import santoriniImg from '../assets/santorini.png';
-import swissAlpsImg from '../assets/swiss_alps.png';
-import kyotoImg from '../assets/kyoto.png';
-
-const destinations = [
-  { id:1, name:'Santorini, Greece',     location:'Europe', image:santoriniImg, rating:4.9, price:1200, description:'White-washed villages and volcanic caldera views at the edge of the Aegean.' },
-  { id:2, name:'Swiss Alps, Switzerland', location:'Europe', image:swissAlpsImg, rating:4.8, price:1500, description:'Alpine meadows, glacier peaks, and timeless chalets amid pristine wilderness.' },
-  { id:3, name:'Kyoto, Japan',           location:'Asia',   image:kyotoImg,    rating:4.7, price:900,  description:'Ancient temples, autumn maples, and the quiet poetry of traditional Japan.' },
-];
 
 const stats = [
   { n:'500+',  l:'Curated Destinations' },
@@ -20,6 +13,18 @@ const stats = [
 
 export default function Home() {
   const [q, setQ] = useState('');
+  const [destinations, setDestinations] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadDestinations = async () => {
+      setLoading(true);
+      const data = await fetchPlaces('', 3); // Fetch 3 featured destinations
+      setDestinations(data);
+      setLoading(false);
+    };
+    loadDestinations();
+  }, []);
 
   return (
     <div className="page-root" style={{ paddingTop: 0 }}>
@@ -52,7 +57,7 @@ export default function Home() {
               <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search destinations…"
                 style={{ flex:1, background:'transparent', border:'none', outline:'none', color:'var(--text)', fontSize:'0.9375rem', padding:'0.875rem 0', fontFamily:'var(--font-sans)' }} />
             </div>
-            <Link to="/search" style={{ padding:'0.875rem 2rem', background:'linear-gradient(135deg, #d4af57, #b8942e)', color:'#0e0c0a', borderRadius:10, fontWeight:700, fontSize:'0.9rem', letterSpacing:'0.02em', whiteSpace:'nowrap', boxShadow:'0 4px 20px rgba(212,175,83,0.3)', display:'inline-flex', alignItems:'center' }}>
+            <Link to={`/search?q=${q}`} style={{ padding:'0.875rem 2rem', background:'linear-gradient(135deg, #d4af57, #b8942e)', color:'#0e0c0a', borderRadius:10, fontWeight:700, fontSize:'0.9rem', letterSpacing:'0.02em', whiteSpace:'nowrap', boxShadow:'0 4px 20px rgba(212,175,83,0.3)', display:'inline-flex', alignItems:'center' }}>
               Search
             </Link>
           </div>
@@ -80,7 +85,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <style>{`@media(max-width:640px){.wrap > div.stats-grid{grid-template-columns:repeat(2,1fr)!important}}`}</style>
       </section>
 
       {/* ── FEATURED ── */}
@@ -93,9 +97,18 @@ export default function Home() {
             </div>
             <Link to="/search" className="btn-ghost">View All Destinations</Link>
           </div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(320px, 1fr))', gap:'1.5rem' }}>
-            {destinations.map(d => <DestinationCard key={d.id} destination={d} />)}
-          </div>
+
+          {loading ? (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+              {[1, 2, 3].map(i => (
+                <div key={i} style={{ height: 400, background: 'var(--bg-2)', borderRadius: 'var(--r-xl)', border: '1px solid var(--border)', opacity: 0.5, animation: 'pulse 1.5s infinite' }} />
+              ))}
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+              {destinations.map(d => <DestinationCard key={d.id} destination={d} />)}
+            </div>
+          )}
         </div>
       </section>
 
@@ -114,9 +127,7 @@ export default function Home() {
               { n:'II',  title:'Compose',   desc:'Build a day-by-day itinerary with time slots, activities, and accommodation.' },
               { n:'III', title:'Depart',    desc:'Export your complete plan, track expenditure, and travel with confidence.' },
             ].map((step,i) => (
-              <div key={i} style={{ background:'var(--card)', border:'1px solid var(--border)', borderRadius:'var(--r-xl)', padding:'2.25rem 2rem', position:'relative', overflow:'hidden', transition:'var(--transition)' }}
-                onMouseEnter={e=>e.currentTarget.style.borderColor='var(--border-2)'}
-                onMouseLeave={e=>e.currentTarget.style.borderColor='var(--border)'}>
+              <div key={i} style={{ background:'var(--card)', border:'1px solid var(--border)', borderRadius:'var(--r-xl)', padding:'2.25rem 2rem', position:'relative', overflow:'hidden', transition:'var(--transition)' }}>
                 <div style={{ position:'absolute', top:'1.5rem', right:'1.75rem', fontFamily:'var(--font-serif)', fontSize:'3rem', fontWeight:700, color:'rgba(212,175,83,0.07)', lineHeight:1 }}>{step.n}</div>
                 <div className="rule-gold" />
                 <h3 style={{ fontFamily:'var(--font-serif)', fontSize:'1.375rem', fontWeight:600, color:'var(--text)', marginBottom:'0.875rem' }}>{step.title}</h3>
@@ -142,6 +153,13 @@ export default function Home() {
         </div>
       </section>
 
+      <style>{`
+        @keyframes pulse {
+          0% { opacity: 0.4; }
+          50% { opacity: 0.6; }
+          100% { opacity: 0.4; }
+        }
+      `}</style>
     </div>
   );
 }
