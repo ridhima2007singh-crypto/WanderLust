@@ -22,13 +22,13 @@ export default function Dashboard() {
   return (
     <div className="page-root" style={{ background: 'var(--bg)' }}>
       <div className="wrap" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
-        
+
         {/* Welcome Section */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '3rem', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div>
             <div className="section-label">Member Portal</div>
             <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4vw, 3.25rem)', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: '0.5rem' }}>
-              Welcome back, <span className="gold-text">Piyush</span>
+              Welcome back, <span className="gold-text">Ridhima</span>
             </h1>
             <p style={{ color: 'var(--text-2)', fontSize: '1.125rem', fontWeight: 300 }}>You have 2 upcoming grand escapes planned for this season.</p>
           </div>
@@ -63,7 +63,7 @@ export default function Dashboard() {
 
         {/* Main Dashboard Layout */}
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', marginBottom: '2.5rem' }} className="dash-layout">
-          
+
           {/* Upcoming Trips List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div className="card">
@@ -88,7 +88,7 @@ export default function Dashboard() {
                     <div style={{ textAlign: 'right', marginRight: '1rem' }}>
                       <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', marginBottom: '4px' }}>Budget Progress</div>
                       <div style={{ width: 120, height: 6, background: 'rgba(255,255,255,0.05)', borderRadius: 10, overflow: 'hidden' }}>
-                        <div style={{ width: `${(trip.spent/trip.budget)*100}%`, height: '100%', background: 'var(--gold)' }} />
+                        <div style={{ width: `${(trip.spent / trip.budget) * 100}%`, height: '100%', background: 'var(--gold)' }} />
                       </div>
                     </div>
                     <ChevronRight size={18} style={{ color: 'var(--text-3)' }} />
@@ -108,13 +108,13 @@ export default function Dashboard() {
                   <AreaChart data={SPENDING_DATA}>
                     <defs>
                       <linearGradient id="colorAmt" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#d4af57" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#d4af57" stopOpacity={0}/>
+                        <stop offset="5%" stopColor="#d4af57" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#d4af57" stopOpacity={0} />
                       </linearGradient>
                     </defs>
                     <XAxis dataKey="month" stroke="var(--text-3)" fontSize={12} tickLine={false} axisLine={false} />
                     <YAxis hide />
-                    <Tooltip 
+                    <Tooltip
                       contentStyle={{ background: 'var(--card-2)', border: '1px solid var(--border)', borderRadius: 10, color: 'var(--text)' }}
                     />
                     <Area type="monotone" dataKey="amount" stroke="#d4af57" strokeWidth={2} fillOpacity={1} fill="url(#colorAmt)" />

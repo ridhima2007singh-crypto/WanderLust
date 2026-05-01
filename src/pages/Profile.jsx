@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, Settings, Map, Calendar, Heart, Clock, LogOut, ChevronRight, Edit3, Award, Camera, Star } from 'lucide-react';
+import { User, Settings, Map, Calendar, Heart, Clock, LogOut, ChevronRight, Edit3, Award, Camera, Star, Wallet } from 'lucide-react';
 import santoriniImg from '../assets/santorini.png';
 import kyotoImg from '../assets/kyoto.png';
 import swissAlpsImg from '../assets/swiss_alps.png';
@@ -10,15 +10,22 @@ const PAST_TRIPS = [
   { id: 3, title: 'Kyoto Autumn', date: 'Nov 2022', img: kyotoImg, rating: 4 },
 ];
 
+const MapPin = ({ size, color }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+    <circle cx="12" cy="10" r="3"></circle>
+  </svg>
+);
+
 export default function Profile() {
   return (
     <div className="page-root" style={{ background: 'var(--bg)' }}>
       <div className="wrap" style={{ paddingTop: '4rem', paddingBottom: '6rem' }}>
-        
+
         {/* Profile Header */}
         <div className="card" style={{ padding: '3rem', position: 'relative', marginBottom: '3rem', overflow: 'hidden' }}>
           <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: 140, background: 'linear-gradient(135deg, var(--bg-3) 0%, var(--gold-muted) 100%)', zIndex: 0 }} />
-          
+
           <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'flex-end', gap: '2.5rem', flexWrap: 'wrap' }}>
             {/* Avatar */}
             <div style={{ position: 'relative' }}>
@@ -34,9 +41,9 @@ export default function Profile() {
             <div style={{ flex: 1, paddingBottom: '0.5rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
                 <div>
-                  <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.25rem' }}>Piyush Jain</h1>
+                  <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.25rem' }}>Ridhima Singh</h1>
                   <p style={{ color: 'var(--text-2)', fontSize: '1rem', fontWeight: 300, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <MapPin size={16} color="var(--gold)" /> Mumbai, India • Member since 2022
+                    <MapPin size={16} color="var(--gold)" /> Gurugram, Haryana • Joined in 2026
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.75rem' }}>
@@ -71,7 +78,7 @@ export default function Profile() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '0.7fr 1.3fr', gap: '1.5rem' }} className="profile-layout">
-          
+
           {/* Side Panel */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div className="card">
@@ -83,10 +90,10 @@ export default function Profile() {
                   { label: 'Preferences', icon: <Settings size={18} /> },
                   { label: 'Sign Out', icon: <LogOut size={18} />, danger: true },
                 ].map((item, i) => (
-                  <button key={i} style={{ 
-                    display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.875rem 1rem', 
+                  <button key={i} style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.875rem 1rem',
                     borderRadius: 10, color: item.danger ? 'var(--rose)' : 'var(--text-2)', fontSize: '0.9375rem', fontWeight: 600,
-                    transition: 'var(--transition)', cursor: 'pointer' 
+                    transition: 'var(--transition)', cursor: 'pointer'
                   }} onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'} onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
                       {item.icon} {item.label}
@@ -104,7 +111,7 @@ export default function Profile() {
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', fontWeight: 600 }}>Past Adventures</h3>
               <button style={{ color: 'var(--gold)', fontSize: '0.875rem', fontWeight: 700 }}>View All History</button>
             </div>
-            
+
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
               {PAST_TRIPS.map(trip => (
                 <div key={trip.id} style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', height: 200, cursor: 'pointer' }}
@@ -123,7 +130,7 @@ export default function Profile() {
             </div>
 
             <div className="divider" style={{ margin: '2.5rem 0' }} />
-            
+
             <div style={{ textAlign: 'center', padding: '2rem', border: '1px dashed var(--border)', borderRadius: 16 }}>
               <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--gold-muted)', color: 'var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
                 <Clock size={24} />
@@ -144,10 +151,3 @@ export default function Profile() {
     </div>
   );
 }
-
-const MapPin = ({ size, color }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-    <circle cx="12" cy="10" r="3"></circle>
-  </svg>
-);
