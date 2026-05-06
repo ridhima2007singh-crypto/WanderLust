@@ -24,56 +24,56 @@ export default function Budget() {
   const remaining = totalBudget - spent;
 
   return (
-    <div className="page-root" style={{ background: 'var(--bg)' }}>
-      <div className="wrap" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
+    <div className="page-root">
+      <div className="wrap budget-page-padding">
         
         {/* Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '3rem', flexWrap: 'wrap', gap: '1.5rem' }}>
+        <div className="budget-header">
           <div>
             <div className="section-label">Financial Overview</div>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em' }}>
+            <h1 className="budget-title">
               Travel Budget
             </h1>
-            <p style={{ color: 'var(--text-2)', fontSize: '0.9375rem' }}>Manage and track your luxury escape expenses in real-time.</p>
+            <p className="budget-subtitle">Manage and track your luxury escape expenses in real-time.</p>
           </div>
           <button className="btn-primary"><Plus size={16} /> Add Expense</button>
         </div>
 
         {/* Top Cards */}
-        <div className="grid-3" style={{ marginBottom: '2.5rem' }}>
-          <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: 0.05 }}><Wallet size={120} /></div>
-            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Total Budget</div>
-            <div style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--gold)', fontFamily: 'var(--font-serif)', lineHeight: 1 }}>${totalBudget.toLocaleString()}</div>
-            <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--teal-light)', fontSize: '0.8125rem', fontWeight: 600 }}>
+        <div className="grid-3 budget-top-cards">
+          <div className="card budget-stat-card">
+            <div className="budget-stat-bg-icon"><Wallet size={120} /></div>
+            <div className="budget-stat-label">Total Budget</div>
+            <div className="budget-stat-value text-gold">${totalBudget.toLocaleString()}</div>
+            <div className="budget-stat-trend text-teal">
               <TrendingUp size={14} /> Plan updated today
             </div>
           </div>
 
-          <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: 0.05 }}><ArrowUpRight size={120} /></div>
-            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Total Spent</div>
-            <div style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)', lineHeight: 1 }}>${spent.toLocaleString()}</div>
-            <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--rose)', fontSize: '0.8125rem', fontWeight: 600 }}>
+          <div className="card budget-stat-card">
+            <div className="budget-stat-bg-icon"><ArrowUpRight size={120} /></div>
+            <div className="budget-stat-label">Total Spent</div>
+            <div className="budget-stat-value text-gold">${spent.toLocaleString()}</div>
+            <div className="budget-stat-trend text-rose">
               <ArrowUpRight size={14} /> 62% of total budget
             </div>
           </div>
 
-          <div className="card" style={{ position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: 0.05 }}><DollarSign size={120} /></div>
-            <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>Remaining</div>
-            <div style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--teal-light)', fontFamily: 'var(--font-serif)', lineHeight: 1 }}>${remaining.toLocaleString()}</div>
-            <div style={{ marginTop: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold)', fontSize: '0.8125rem', fontWeight: 600 }}>
+          <div className="card budget-stat-card">
+            <div className="budget-stat-bg-icon"><DollarSign size={120} /></div>
+            <div className="budget-stat-label">Remaining</div>
+            <div className="budget-stat-value text-teal">${remaining.toLocaleString()}</div>
+            <div className="budget-stat-trend text-gold">
               <AlertCircle size={14} /> Stay within limits
             </div>
           </div>
         </div>
 
         {/* Charts Section */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', marginBottom: '2.5rem' }} className="budget-charts">
+        <div className="budget-charts-grid">
           <div className="card">
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '2rem' }}>Spending by Category</h3>
-            <div style={{ height: 300 }}>
+            <h3 className="budget-chart-title">Spending by Category</h3>
+            <div className="budget-chart-wrap">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={CATEGORY_DATA}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -90,8 +90,8 @@ export default function Budget() {
           </div>
 
           <div className="card">
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '2rem' }}>Allocation</h3>
-            <div style={{ height: 300, position: 'relative' }}>
+            <h3 className="budget-chart-title">Allocation</h3>
+            <div className="budget-chart-wrap">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -108,51 +108,45 @@ export default function Budget() {
                   <Tooltip />
                 </PieChart>
               </ResponsiveContainer>
-              <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase' }}>Spent</div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>62%</div>
+              <div className="budget-pie-center">
+                <div className="budget-pie-spent-label">Spent</div>
+                <div className="budget-pie-spent-value">62%</div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Expenses Table */}
-        <div className="card">
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '1.5rem' }}>Recent Transactions</h3>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <div className="card budget-table-card">
+          <h3 className="budget-chart-title mb-15">Recent Transactions</h3>
+          <div className="overflow-x-auto">
+            <table className="budget-table">
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Description</th>
-                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Date</th>
-                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Status</th>
-                  <th style={{ padding: '1rem', fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', textAlign: 'right' }}>Amount</th>
-                  <th style={{ padding: '1rem', width: 50 }}></th>
+                <tr className="border-b">
+                  <th className="budget-table-th">Description</th>
+                  <th className="budget-table-th">Date</th>
+                  <th className="budget-table-th">Status</th>
+                  <th className="budget-table-th text-right">Amount</th>
+                  <th className="budget-table-th w-50"></th>
                 </tr>
               </thead>
               <tbody>
                 {EXPENSES.map(exp => (
-                  <tr key={exp.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)', transition: 'var(--transition)' }} 
-                    onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.02)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-                    <td style={{ padding: '1.25rem 1rem' }}>
-                      <div style={{ fontWeight: 600, color: 'var(--text)', fontSize: '0.9375rem' }}>{exp.category}</div>
+                  <tr key={exp.id} className="budget-table-tr">
+                    <td className="budget-table-td">
+                      <div className="budget-expense-desc">{exp.category}</div>
                     </td>
-                    <td style={{ padding: '1.25rem 1rem', color: 'var(--text-2)', fontSize: '0.875rem' }}>{exp.date}</td>
-                    <td style={{ padding: '1.25rem 1rem' }}>
-                      <span style={{ 
-                        padding: '3px 10px', borderRadius: 99, fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
-                        background: exp.status === 'Paid' ? 'rgba(42,157,143,0.1)' : 'rgba(212,175,83,0.1)',
-                        color: exp.status === 'Paid' ? 'var(--teal-light)' : 'var(--gold)'
-                      }}>
+                    <td className="budget-table-td budget-expense-date">{exp.date}</td>
+                    <td className="budget-table-td">
+                      <span className={`budget-status-badge ${exp.status === 'Paid' ? 'bg-teal-soft' : 'bg-gold-soft'}`}>
                         {exp.status}
                       </span>
                     </td>
-                    <td style={{ padding: '1.25rem 1rem', textAlign: 'right', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)', fontSize: '1rem' }}>
+                    <td className="budget-table-td budget-expense-amount">
                       ${exp.amount.toLocaleString()}
                     </td>
-                    <td style={{ padding: '1.25rem 1rem', textAlign: 'center' }}>
-                      <button style={{ color: 'var(--text-3)', cursor: 'pointer' }}><Trash2 size={16} /></button>
+                    <td className="budget-table-td text-center">
+                      <button className="budget-delete-btn"><Trash2 size={16} /></button>
                     </td>
                   </tr>
                 ))}
@@ -161,11 +155,6 @@ export default function Budget() {
           </div>
         </div>
       </div>
-      <style>{`
-        @media (max-width: 900px) {
-          .budget-charts { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </div>
   );
 }

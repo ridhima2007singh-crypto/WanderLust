@@ -8,7 +8,7 @@ import Budget from './pages/Budget';
 import Profile from './pages/Profile';
 import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
-import './styles/global.css';
+import './index.css';
 
 function App() {
   return (

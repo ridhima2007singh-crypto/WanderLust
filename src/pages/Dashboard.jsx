@@ -20,78 +20,76 @@ const UPCOMING_TRIPS = [
 
 export default function Dashboard() {
   return (
-    <div className="page-root" style={{ background: 'var(--bg)' }}>
-      <div className="wrap" style={{ paddingTop: '3rem', paddingBottom: '5rem' }}>
+    <div className="page-root">
+      <div className="wrap dash-page-padding">
 
         {/* Welcome Section */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '3rem', flexWrap: 'wrap', gap: '1.5rem' }}>
+        <div className="dash-header">
           <div>
             <div className="section-label">Member Portal</div>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2rem, 4vw, 3.25rem)', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.01em', marginBottom: '0.5rem' }}>
+            <h1 className="dash-title">
               Welcome back, <span className="gold-text">Ridhima</span>
             </h1>
-            <p style={{ color: 'var(--text-2)', fontSize: '1.125rem', fontWeight: 300 }}>You have 2 upcoming grand escapes planned for this season.</p>
+            <p className="dash-subtitle">You have 2 upcoming grand escapes planned for this season.</p>
           </div>
-          <div style={{ display: 'flex', gap: '1rem' }}>
-            <button style={{ position: 'relative', width: 44, height: 44, borderRadius: 12, background: 'var(--card)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-2)', cursor: 'pointer' }}>
+          <div className="dash-actions">
+            <button className="dash-notif-btn">
               <Bell size={20} />
-              <div style={{ position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: '50%', background: 'var(--gold)', border: '2px solid var(--card)' }} />
+              <div className="dash-notif-dot" />
             </button>
             <button className="btn-primary">Create New Trip</button>
           </div>
         </div>
 
         {/* Stats Grid */}
-        <div className="grid-4" style={{ marginBottom: '2.5rem' }}>
+        <div className="grid-4 dash-stats-grid">
           {[
-            { label: 'Upcoming Trips', value: '3', icon: <Calendar size={22} />, color: '#d4af57' },
-            { label: 'Total Budget', value: '$12,450', icon: <Wallet size={22} />, color: '#2a9d8f' },
-            { label: 'Destinations', value: '8', icon: <Map size={22} />, color: '#3b82f6' },
-            { label: 'Travel Hours', value: '142h', icon: <Clock size={22} />, color: '#8b5cf6' },
+            { label: 'Upcoming Trips', value: '3', icon: <Calendar size={22} />, cls: 'bg-gold-soft' },
+            { label: 'Total Budget', value: '$12,450', icon: <Wallet size={22} />, cls: 'bg-teal-soft' },
+            { label: 'Destinations', value: '8', icon: <Map size={22} />, cls: 'bg-blue-soft' },
+            { label: 'Travel Hours', value: '142h', icon: <Clock size={22} />, cls: 'bg-purple-soft' },
           ].map((stat, i) => (
-            <div key={i} className="card" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1.5rem' }}>
-              <div style={{ width: 52, height: 52, borderRadius: 12, background: `${stat.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: stat.color, border: `1px solid ${stat.color}25` }}>
+            <div key={i} className="card dash-stat-card">
+              <div className={`dash-stat-icon-box ${stat.cls}`}>
                 {stat.icon}
               </div>
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-3)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{stat.label}</div>
-                <div style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)', marginTop: '2px' }}>{stat.value}</div>
+                <div className="dash-stat-label">{stat.label}</div>
+                <div className="dash-stat-value">{stat.value}</div>
               </div>
             </div>
           ))}
         </div>
 
         {/* Main Dashboard Layout */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '1.5rem', marginBottom: '2.5rem' }} className="dash-layout">
+        <div className="dash-layout">
 
           {/* Upcoming Trips List */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div className="flex-col gap-15">
             <div className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.375rem', fontWeight: 600 }}>Upcoming Trip Overview</h3>
-                <button style={{ color: 'var(--gold)', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>View All</button>
+              <div className="dash-card-header">
+                <h3 className="dash-card-title">Upcoming Trip Overview</h3>
+                <button className="dash-view-all">View All</button>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div className="dash-trips-list">
                 {UPCOMING_TRIPS.map(trip => (
-                  <div key={trip.id} style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', padding: '1rem', background: 'var(--bg-2)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', transition: 'var(--transition)', cursor: 'pointer' }}
-                    onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-2)'}
-                    onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}>
-                    <div style={{ width: 64, height: 64, borderRadius: 10, overflow: 'hidden', flexShrink: 0 }}>
-                      <img src={trip.img} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <div key={trip.id} className="dash-trip-row">
+                    <div className="dash-trip-img-box">
+                      <img src={trip.img} alt="" className="dash-trip-img" />
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: '1.0625rem', fontWeight: 600, color: 'var(--text)', marginBottom: '4px' }}>{trip.title}</div>
-                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <div className="dash-trip-info">
+                      <div className="dash-trip-title">{trip.title}</div>
+                      <div className="dash-trip-date">
                         <Calendar size={12} /> {trip.date}
                       </div>
                     </div>
-                    <div style={{ textAlign: 'right', marginRight: '1rem' }}>
-                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', marginBottom: '4px' }}>Budget Progress</div>
-                      <div style={{ width: 120, height: 6, background: 'rgba(255,255,255,0.05)', borderRadius: 10, overflow: 'hidden' }}>
-                        <div style={{ width: `${(trip.spent / trip.budget) * 100}%`, height: '100%', background: 'var(--gold)' }} />
+                    <div className="dash-trip-budget-progress">
+                      <div className="dash-progress-label">Budget Progress</div>
+                      <div className="dash-progress-bar-bg">
+                        <div className="dash-progress-bar-fill" style={{ width: `${(trip.spent / trip.budget) * 100}%` }} />
                       </div>
                     </div>
-                    <ChevronRight size={18} style={{ color: 'var(--text-3)' }} />
+                    <ChevronRight size={18} className="text-muted" />
                   </div>
                 ))}
               </div>
@@ -99,11 +97,11 @@ export default function Dashboard() {
 
             {/* Travel Spending Analysis */}
             <div className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.375rem', fontWeight: 600 }}>Spending Analysis</h3>
-                <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', fontWeight: 600 }}>Last 6 Months</div>
+              <div className="dash-card-header">
+                <h3 className="dash-card-title">Spending Analysis</h3>
+                <div className="dash-chart-period">Last 6 Months</div>
               </div>
-              <div style={{ height: 260 }}>
+              <div className="dash-chart-wrap">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={SPENDING_DATA}>
                     <defs>
@@ -125,49 +123,44 @@ export default function Dashboard() {
           </div>
 
           {/* Right Sidebar */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div className="dash-sidebar">
             <div className="card">
-              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '1.5rem' }}>Quick Insights</h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <h3 className="dash-card-title mb-15">Quick Insights</h3>
+              <div className="dash-insights-list">
                 {[
-                  { title: 'Weather Alert: Santorini', desc: 'Expect clear skies & 28°C for your upcoming visit.', icon: <Compass size={18} />, color: '#3b82f6' },
-                  { title: 'Budget Tip', desc: 'Flights to Kyoto are currently trending 12% lower.', icon: <Wallet size={18} />, color: '#d4af57' },
-                  { title: 'New Destination', desc: 'We\'ve added 4 new hidden gems in the Amalfi Coast.', icon: <Map size={18} />, color: '#2a9d8f' },
+                  { title: 'Weather Alert: Santorini', desc: 'Expect clear skies & 28°C for your upcoming visit.', icon: <Compass size={18} />, cls: 'bg-blue-soft' },
+                  { title: 'Budget Tip', desc: 'Flights to Kyoto are currently trending 12% lower.', icon: <Wallet size={18} />, cls: 'bg-gold-soft' },
+                  { title: 'New Destination', desc: 'We\'ve added 4 new hidden gems in the Amalfi Coast.', icon: <Map size={18} />, cls: 'bg-teal-soft' },
                 ].map((item, i) => (
-                  <div key={i} style={{ display: 'flex', gap: '1rem' }}>
-                    <div style={{ width: 36, height: 36, borderRadius: 8, background: `${item.color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: item.color, flexShrink: 0 }}>
+                  <div key={i} className="dash-insight-item">
+                    <div className={`dash-insight-icon-box ${item.cls}`}>
                       {item.icon}
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>{item.title}</div>
-                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-3)', lineHeight: 1.5 }}>{item.desc}</div>
+                      <div className="dash-insight-title">{item.title}</div>
+                      <div className="dash-insight-desc">{item.desc}</div>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="card" style={{ textAlign: 'center' }}>
-              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', fontWeight: 600, marginBottom: '1rem' }}>Annual Progress</h3>
-              <div style={{ position: 'relative', height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <div style={{ width: 140, height: 140, borderRadius: '50%', border: '8px solid rgba(212,175,83,0.1)', borderTopColor: 'var(--gold)', transform: 'rotate(-45deg)' }} />
-                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--text)', fontFamily: 'var(--font-serif)' }}>65%</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-3)', fontWeight: 600, textTransform: 'uppercase' }}>Goal Met</div>
+            <div className="card text-center">
+              <h3 className="dash-card-title mb-1">Annual Progress</h3>
+              <div className="dash-progress-circle-wrap">
+                <div className="dash-progress-circle-bg" />
+                <div className="dash-progress-circle-content">
+                  <div className="dash-progress-circle-value">65%</div>
+                  <div className="dash-progress-circle-label">Goal Met</div>
                 </div>
               </div>
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-2)', lineHeight: 1.6 }}>You've explored <span style={{ color: 'var(--gold)', fontWeight: 700 }}>5 new countries</span> this year. Keep going!</p>
-              <button className="btn-ghost" style={{ width: '100%', marginTop: '1.5rem' }}>Full Year Report</button>
+              <p className="dash-progress-text">You've explored <span className="text-gold font-bold">5 new countries</span> this year. Keep going!</p>
+              <button className="btn-ghost w-full mt-15">Full Year Report</button>
             </div>
           </div>
 
         </div>
       </div>
-      <style>{`
-        @media (max-width: 1024px) {
-          .dash-layout { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </div>
   );
 }
